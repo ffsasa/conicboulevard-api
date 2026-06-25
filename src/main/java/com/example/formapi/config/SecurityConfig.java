@@ -39,6 +39,7 @@ public class SecurityConfig {
                 corsConfiguration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
                 corsConfiguration.setAllowedOrigins(List.of(
                         "http://localhost:5173",
+                        "http://localhost:8080",
                         "https://conicboulevard.info",
                         "https://www.conicboulevard.info",
                         "https://conicboulevardv2.vercel.app",

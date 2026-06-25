@@ -28,6 +28,8 @@ public class ConsultationServiceImpl implements ConsultationService {
 
     @Override
     public ResponseEntity<BaseResponse<?>> create(ConsultationRequest request) {
+        double i = Double.parseDouble("2000");
+
         // 1) Lưu DB
         Consultation entity = Consultation.builder()
                 .customerName(request.getCustomerName())

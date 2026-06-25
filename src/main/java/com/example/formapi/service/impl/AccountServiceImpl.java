@@ -22,6 +22,9 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -71,6 +74,11 @@ public class AccountServiceImpl implements AccountService {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                     .body(new BaseResponse<>(401, "Invalid credentials", null));
         }
+    }
+
+    @Transactional
+    public Account getAccount(UUID id){
+        return repository.findById(id).orElseThrow(() -> new UsernameNotFoundException("User not found"));
     }
 }
 

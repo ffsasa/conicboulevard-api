@@ -27,7 +27,8 @@ public class OpenApiConfig {
                                 .bearerFormat("JWT")))
                 .info(new Info().title("Conic Boulevard API").version("v1"))
                 .servers(List.of(
-                        new Server().url("https://api.conicboulevard.info")
+                        new Server().url("https://api.conicboulevard.info"),
+                        new Server().url("http://localhost:8080")
                 ));
     }
 }
